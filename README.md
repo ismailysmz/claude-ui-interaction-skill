@@ -1,9 +1,22 @@
 # Claude Code UI Interaction
 
-A Claude Code skill and native macOS helper for clicking a visible desktop control. Claude Code needs a supported way to observe the desktop. The helper posts a click at a point using Quartz.
+A Claude Code skill and native macOS app for clicking visible desktop controls. Quartz posts the click. Claude Code uses its available computer-use tools to observe the screen and verify the result.
 
-## Install
+## Install the Claude Code skill
 
-Clone this repository, enter its directory, and run `sh install.sh` on macOS with the Xcode Command Line Tools installed. Restart Claude Code if needed, then invoke `/ui-interaction` with the task you want it to perform.
+1. Clone this repository and enter its directory.
+2. On macOS with the Xcode Command Line Tools installed, run `sh install.sh`.
+3. Enable macOS Accessibility access for the terminal that runs Claude Code, then start a new Claude Code session and invoke `/ui-interaction` with your task.
 
-The helper needs macOS Accessibility permission for the invoking terminal. It can check that permission with `~/.claude/skills/ui-interaction/ui-click --check`. Service or tool restrictions still apply. Interactive sign-in and consent steps reserved for the account holder are handed back to the user.
+The skill can proceed on a matching, supported permission prompt when you already authorized the requested access. Bot verification, additional access, and account-holder-only controls require user interaction.
+
+## Build and open the app
+
+```sh
+sh build-app.sh
+open "build/UI Interaction.app"
+```
+
+The app walks through the Claude Code setup. Its coordinate form can check Accessibility permission or schedule one left click with a three-second countdown. Coordinates are global Quartz points. Enable Accessibility for the app before using its click control.
+
+nexsusllm.com sitesinin bünyesinde yapılmıştır
